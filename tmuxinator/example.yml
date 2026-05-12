@@ -1,0 +1,24 @@
+# tmuxinator project template
+# Copy this to ~/.config/tmuxinator/<project-name>.yml
+# Launch with: mux <project-name>   (or: tmuxinator start <project-name>)
+
+name: example
+root: ~/projects/example   # cd here before running commands
+
+# Use the devbox socket (tmux-new) instead of default:
+# tmux_command: tmux -L devbox
+
+windows:
+  - editor:
+      layout: main-vertical   # big pane left, stack on right
+      panes:
+        - nvim .
+        - ""                  # empty pane — shell ready to run commands
+
+  - server:
+      panes:
+        - bun dev             # or: npm run dev / go run . / mix phx.server
+
+  - git:
+      panes:
+        - lazygit
